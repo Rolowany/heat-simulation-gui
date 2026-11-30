@@ -7,7 +7,7 @@
 
 #include "SimulationRunner.h"
 #include "ParallelFDMHeatSimulation.h"
-#include "SequentialFDMHeatSimulation.h"
+#include "SequentialFEMHeatSimulation.h"
 #include "Simulation.h"
 #include "Types.h"
 
@@ -103,7 +103,7 @@ void SimulationRunner::run()
 
     emit initialEvaluationReady(maxT);
 
-    conductivity_evaluators::SequentialFDMHeatSimulation sim(m_h, m_w, m_params);
+    conductivity_evaluators::SequentialFEMHeatSimulation sim(m_h, m_w, m_params);
 
     simulation_value_t* finalTs = nullptr;
     simulation_steps_index_t eq = 0;

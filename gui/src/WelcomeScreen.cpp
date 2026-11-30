@@ -14,13 +14,12 @@
 
 namespace {
 
-// Ruchome "źródło ciepła" poruszające się po krzywej Lissajous.
 struct HeatSource {
-    double cx, cy;     // środek toru (0..1)
-    double ax, ay;     // amplituda ruchu
-    double fx, fy;     // częstotliwości
+    double cx, cy;
+    double ax, ay;
+    double fx, fy;
     double phase;
-    double radius;     // względny promień plamy
+    double radius;
     double strength;
 };
 
@@ -69,7 +68,6 @@ WelcomeScreen::WelcomeScreen(QWidget* parent)
 {
     setFocusPolicy(Qt::StrongFocus);
 
-    // --- Teksty ---
     auto* title = new QLabel("Symulacja przewodnictwa cieplnego", this);
     title->setAlignment(Qt::AlignCenter);
     title->setWordWrap(true);
@@ -88,7 +86,6 @@ WelcomeScreen::WelcomeScreen(QWidget* parent)
     hint->setStyleSheet("color: rgba(255,255,255,120); font-size: 12px;"
                         "background: transparent;");
 
-    // --- Przyciski ---
     auto* startBtn = new QPushButton("Rozpocznij symulację", this);
     startBtn->setCursor(Qt::PointingHandCursor);
     startBtn->setStyleSheet(kPrimaryButtonStyle);
@@ -157,7 +154,6 @@ void WelcomeScreen::updateField()
                 heat += s.strength * std::exp(-(dx * dx + dy * dy) / (s.radius * s.radius));
             }
 
-            // Łagodne nasycenie, żeby nakładające się plamy nie "przepalały" obrazu
             const double v = 1.0 - std::exp(-1.4 * heat);
             line[x] = m_map.color(0.05 + 0.80 * v);
         }
@@ -169,16 +165,13 @@ void WelcomeScreen::paintEvent(QPaintEvent*)
     QPainter p(this);
     p.setRenderHint(QPainter::SmoothPixmapTransform);
 
-    // Pole cieplne przeskalowane na cały widget
     p.drawImage(rect(), m_field);
 
-    // Przyciemnienie w centrum dla czytelności tekstu
     QRadialGradient vignette(rect().center(), std::max(width(), height()) * 0.6);
     vignette.setColorAt(0.0, QColor(0, 0, 0, 170));
     vignette.setColorAt(1.0, QColor(0, 0, 0, 60));
     p.fillRect(rect(), vignette);
 
-    // Przyciemnienie dolnej krawędzi pod podpowiedzią
     QLinearGradient bottom(0, height() - 80, 0, height());
     bottom.setColorAt(0.0, QColor(0, 0, 0, 0));
     bottom.setColorAt(1.0, QColor(0, 0, 0, 140));

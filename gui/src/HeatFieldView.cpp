@@ -69,7 +69,6 @@ void HeatFieldView::clear()
     update();
 }
 
-// Jedyne miejsce, które koloruje piksele
 void HeatFieldView::rebuildImage()
 {
     if (m_w <= 0 || m_h <= 0 || m_temps.size() != size_t(m_w) * size_t(m_h)) {
@@ -220,19 +219,16 @@ void HeatFieldView::drawHoverLabel(QPainter& p) const
       p.save();
       p.setRenderHint(QPainter::Antialiasing);
 
-      // 1. Outline the hovered cell
       p.setPen(QPen(Qt::white, 1));
       p.setBrush(Qt::NoBrush);
       p.drawRect(cellRect(cx, cy));
 
-      // 2. Measure the label (boundingRect handles '\n')
       const QFontMetrics fm = fontMetrics();
       constexpr int kPad    = 6;
       constexpr int kOffset = 16;   // distance from the cursor
       const QRect textRect = fm.boundingRect(QRect(), Qt::AlignLeft, text);
       QRect box(0, 0, textRect.width() + 2 * kPad, textRect.height() + 2 * kPad);
 
-      // 3. Place it bottom-right of the cursor; flip if it would leave the widget
       QPoint topLeft = m_lastMousePos + QPoint(kOffset, kOffset);
       if (topLeft.x() + box.width()  > width())  topLeft.rx() = m_lastMousePos.x() - kOffset - box.width();
       if (topLeft.y() + box.height() > height()) topLeft.ry() = m_lastMousePos.y() - kOffset - box.height();
@@ -240,7 +236,6 @@ void HeatFieldView::drawHoverLabel(QPainter& p) const
       topLeft.ry() = std::max(0, topLeft.y());
       box.moveTopLeft(topLeft);
 
-      // 4. Background + text, in the system tooltip colors
       QColor bg = palette().color(QPalette::ToolTipBase);
       bg.setAlpha(230);
       p.setPen(palette().color(QPalette::ToolTipText));
